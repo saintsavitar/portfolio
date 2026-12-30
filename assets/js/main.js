@@ -15,6 +15,7 @@ const I18N = {
     'aria.unmute': 'включить звук',
     'aria.fullscreen': 'во весь экран',
     'aria.seek': 'перемотка',
+    'hero.name': 'савитар',
     'hero.lead': 'монтаж и моушн-дизайн — от shorts, reels и tiktok до youtube и больших проектов',
     'hero.cta': 'обсудить проект',
     'hero.secondary': 'смотреть работы',
@@ -45,6 +46,7 @@ const I18N = {
     'aria.unmute': 'unmute',
     'aria.fullscreen': 'fullscreen',
     'aria.seek': 'seek',
+    'hero.name': 'savitar',
     'hero.lead': 'editing and motion design — from shorts, reels and tiktok to youtube and long-form projects',
     'hero.cta': 'start a project',
     'hero.secondary': 'view work',
@@ -694,18 +696,26 @@ function initCursor() {
   requestAnimationFrame(tick);
 }
 
-/* ---------- Segmented Controls (sliding pill) ---------- */
+/* ---------- Segmented Controls (sliding glass pill) ---------- */
 function movePill(group) {
   const pill = group.querySelector('.segmented__pill');
   const activeBtn = group.querySelector('.segmented__btn.is-active');
   if (!pill || !activeBtn) return;
   pill.style.width = `${activeBtn.offsetWidth}px`;
-  pill.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
+  pill.style.transform = `translate3d(${activeBtn.offsetLeft}px, 0, 0)`;
+  pill.classList.add('is-ready');
 }
 
 function initSegmentedControls() {
   const groups = document.querySelectorAll('.segmented');
-  groups.forEach((g) => movePill(g));
+  groups.forEach((g) => {
+    movePill(g);
+    if (typeof ResizeObserver === 'function') {
+      const ro = new ResizeObserver(() => movePill(g));
+      ro.observe(g);
+      g.querySelectorAll('.segmented__btn').forEach((btn) => ro.observe(btn));
+    }
+  });
   window.addEventListener('resize', () => {
     groups.forEach((g) => movePill(g));
   });

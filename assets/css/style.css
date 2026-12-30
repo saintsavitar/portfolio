@@ -24,6 +24,7 @@
   --r-panel: 20px;
 
   --font-sans: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
+  --font-display: "Inter", "SF Pro Display", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --font-serif: "Cormorant Garamond", Georgia, serif;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -276,55 +277,70 @@ html.is-switching-lang [data-i18n] {
   color: var(--text);
 }
 
-/* segmented control (lang + filter) */
+/* segmented control (lang + filter — frosted glass pill from 127.0.0.1:5173) */
 .segmented {
   position: relative;
   display: inline-flex;
   align-items: center;
-  padding: 2px;
-  border-radius: 12px;
-  height: 32px;
-}
-
-.filter-switch {
-  height: 36px;
-  padding: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(26, 24, 21, 0.68);
+  -webkit-backdrop-filter: blur(20px) saturate(120%);
+  backdrop-filter: blur(20px) saturate(120%);
+  border: 1px solid rgba(195, 168, 121, 0.2);
+  box-shadow:
+    inset 0 1px 0 rgba(239, 234, 224, 0.12),
+    0 8px 24px rgba(0, 0, 0, 0.28);
+  isolation: isolate;
 }
 
 .segmented__pill {
   position: absolute;
-  top: 2px;
+  top: 4px;
   left: 0;
-  height: calc(100% - 4px);
-  border-radius: var(--r-control);
-  background: rgba(195, 168, 121, 0.16);
+  height: calc(100% - 8px);
+  border-radius: 999px;
+  background: rgba(195, 168, 121, 0.14);
   border: 1px solid rgba(195, 168, 121, 0.28);
+  box-shadow: inset 0 1px 0 rgba(239, 234, 224, 0.14);
   pointer-events: none;
-  transform: translateX(0);
+  z-index: 0;
+  opacity: 0;
+  transform: translate3d(0, 0, 0);
   transition:
-    transform var(--d-spring) var(--ease-spring),
-    width var(--d-spring) var(--ease-spring),
-    opacity var(--d-fast) var(--ease-out);
+    transform 440ms cubic-bezier(0.34, 1.35, 0.64, 1),
+    width 440ms cubic-bezier(0.34, 1.35, 0.64, 1),
+    opacity 150ms var(--ease-out);
+}
+
+.segmented__pill.is-ready {
+  opacity: 1;
 }
 
 .segmented__btn {
   position: relative;
   z-index: 1;
-  height: 100%;
-  padding-inline: 12px;
-  font-size: 13px;
-  font-weight: 400;
-  color: var(--text-2);
-  border-radius: var(--r-control);
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: var(--muted);
   white-space: nowrap;
-  transition: color var(--d-fast) var(--ease-out), transform var(--d-fast) var(--ease-out);
+  font-variant-numeric: tabular-nums;
+  transition:
+    color 150ms var(--ease-out),
+    transform 150ms var(--ease-out);
 }
 
 .filter-switch .segmented__btn {
-  padding-inline: 16px;
+  height: 32px;
+  padding: 0 16px;
   font-size: 14px;
 }
 
@@ -338,7 +354,7 @@ html.is-switching-lang [data-i18n] {
 }
 
 .segmented__btn:active {
-  transform: scale(0.96);
+  transform: scale(0.97);
 }
 
 /* hero */
@@ -352,13 +368,64 @@ html.is-switching-lang [data-i18n] {
   }
 }
 
+.hero__profile {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 32px;
+  color: var(--text);
+}
+
+.hero__avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--line-gold);
+  background: var(--s2);
+  flex-shrink: 0;
+  transition: transform var(--d-spring) var(--ease-spring);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero__profile:hover .hero__avatar {
+    transform: scale(1.06);
+  }
+}
+
+.hero__profile-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hero__name {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.hero__handle {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.2;
+  transition: color var(--d-fast) var(--ease-out);
+}
+
+.hero__profile:hover .hero__handle {
+  color: var(--gold);
+}
+
 .hero__title {
   margin: 0 0 24px;
+  font-family: var(--font-display);
   font-size: clamp(40px, 7vw, 112px);
-  font-weight: 400;
-  line-height: 0.98;
-  letter-spacing: -0.02em;
+  font-weight: 500;
+  font-optical-sizing: auto;
+  line-height: 0.96;
+  letter-spacing: -0.045em;
   color: var(--text);
+  text-rendering: optimizeLegibility;
 }
 
 .hero__phrase {
@@ -366,9 +433,31 @@ html.is-switching-lang [data-i18n] {
   white-space: nowrap;
 }
 
-.hero__dot {
-  color: var(--gold);
-  white-space: pre;
+.hero__star {
+  display: inline-block;
+  width: 0.4em;
+  height: 0.4em;
+  margin-inline: 0.26em;
+  fill: var(--gold);
+  vertical-align: 0.08em;
+  transform: rotate(-135deg) scale(0.4);
+  opacity: 0;
+  transition:
+    transform 900ms var(--ease-spring) 220ms,
+    opacity 400ms var(--ease-out) 220ms;
+}
+
+.hero__phrase.is-in .hero__star,
+html.no-js .hero__star {
+  transform: none;
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero__title:hover .hero__phrase.is-in .hero__star {
+    transform: rotate(45deg);
+    transition: transform var(--d-spring) var(--ease-spring);
+  }
 }
 
 .hero__lead {
@@ -382,9 +471,19 @@ html.is-switching-lang [data-i18n] {
 
 .hero__tools {
   margin: 0 0 32px;
+  display: inline-flex;
+  align-items: center;
   font-size: 14px;
   font-weight: 400;
   color: var(--gold);
+}
+
+.tools__star {
+  width: 10px;
+  height: 10px;
+  margin-inline: 8px;
+  fill: var(--gold);
+  flex-shrink: 0;
 }
 
 .hero__actions {
@@ -1119,8 +1218,25 @@ html:not(.has-cursor) .player.is-idle .player__bigplay {
   pointer-events: auto;
 }
 
+.dock__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.dock__avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--line-gold);
+  background: var(--s2);
+  flex-shrink: 0;
+}
+
 .dock__title {
-  margin: 0 0 8px;
+  margin: 0;
   font-family: var(--font-serif);
   font-size: 28px;
   font-weight: 500;
@@ -1352,7 +1468,8 @@ html.cursor-down.cursor-mode-pause .cursor-ring__body {
   }
 
   html.js [data-hero-step],
-  html.js [data-reveal] {
+  html.js [data-reveal],
+  .hero__star {
     opacity: 1 !important;
     transform: none !important;
     filter: none !important;
