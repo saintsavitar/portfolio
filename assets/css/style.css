@@ -471,19 +471,9 @@ html.no-js .hero__star {
 
 .hero__tools {
   margin: 0 0 32px;
-  display: inline-flex;
-  align-items: center;
   font-size: 14px;
   font-weight: 400;
   color: var(--gold);
-}
-
-.tools__star {
-  width: 10px;
-  height: 10px;
-  margin-inline: 8px;
-  fill: var(--gold);
-  flex-shrink: 0;
 }
 
 .hero__actions {
