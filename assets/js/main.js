@@ -15,7 +15,6 @@ const I18N = {
     'aria.unmute': 'включить звук',
     'aria.fullscreen': 'во весь экран',
     'aria.seek': 'перемотка',
-    'hero.eyebrow': 'андрей — saintsavitar',
     'hero.lead': 'монтаж и моушн-дизайн — от shorts, reels и tiktok до youtube и больших проектов',
     'hero.cta': 'обсудить проект',
     'hero.secondary': 'смотреть работы',
@@ -31,8 +30,6 @@ const I18N = {
     'dock.telegram': 'написать в telegram',
     'dock.copy': 'копировать',
     'dock.copied': 'скопировано',
-    'cursor.play': 'смотреть',
-    'cursor.pause': 'пауза',
     'meta.desc': 'монтаж и моушн-дизайн — от shorts, reels и tiktok до youtube и больших проектов',
   },
   en: {
@@ -48,7 +45,6 @@ const I18N = {
     'aria.unmute': 'unmute',
     'aria.fullscreen': 'fullscreen',
     'aria.seek': 'seek',
-    'hero.eyebrow': 'andrey — saintsavitar',
     'hero.lead': 'editing and motion design — from shorts, reels and tiktok to youtube and long-form projects',
     'hero.cta': 'start a project',
     'hero.secondary': 'view work',
@@ -64,8 +60,6 @@ const I18N = {
     'dock.telegram': 'message on telegram',
     'dock.copy': 'copy',
     'dock.copied': 'copied',
-    'cursor.play': 'play',
-    'cursor.pause': 'pause',
     'meta.desc': 'editing and motion design — from shorts, reels and tiktok to youtube and long-form projects',
   },
 };
@@ -597,14 +591,23 @@ const cursorDot = document.getElementById('cursor-dot');
 const cursorRing = document.getElementById('cursor-ring');
 const cursorLabel = document.getElementById('cursor-label');
 
+const CURSOR_PLAY =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>';
+const CURSOR_PAUSE =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="3.6" height="14" rx="1.2"/><rect x="13.9" y="5" width="3.6" height="14" rx="1.2"/></svg>';
+
 function refreshCursorMode() {
   const html = document.documentElement;
   html.classList.remove('cursor-mode-link', 'cursor-mode-play', 'cursor-mode-pause');
 
   if (cursorElState.hoverPlayer && !cursorElState.inControls) {
     const mode = cursorElState.hoverPlayer.getAttribute('data-cursor') || 'play';
-    html.classList.add(mode === 'pause' ? 'cursor-mode-pause' : 'cursor-mode-play');
-    cursorLabel.textContent = mode === 'pause' ? t('cursor.pause') : t('cursor.play');
+    const icon = mode === 'pause' ? 'pause' : 'play';
+    html.classList.add(icon === 'pause' ? 'cursor-mode-pause' : 'cursor-mode-play');
+    if (cursorLabel.dataset.icon !== icon) {
+      cursorLabel.innerHTML = icon === 'pause' ? CURSOR_PAUSE : CURSOR_PLAY;
+      cursorLabel.dataset.icon = icon;
+    }
   } else if (cursorElState.hoverLink || cursorElState.inControls) {
     html.classList.add('cursor-mode-link');
   }

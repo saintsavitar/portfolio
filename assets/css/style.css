@@ -352,33 +352,23 @@ html.is-switching-lang [data-i18n] {
   }
 }
 
-.hero__eyebrow {
-  margin: 0 0 20px;
-  font-size: 14px;
-  font-weight: 400;
-  color: var(--muted);
-}
-
 .hero__title {
   margin: 0 0 24px;
-  font-size: clamp(44px, 7vw, 112px);
+  font-size: clamp(40px, 7vw, 112px);
   font-weight: 400;
   line-height: 0.98;
   letter-spacing: -0.02em;
   color: var(--text);
 }
 
-.hero__title .serif {
-  font-size: 1.08em;
-}
-
-.hero__word {
+.hero__phrase {
   display: inline-block;
-  margin-right: 0.16em;
+  white-space: nowrap;
 }
 
-.hero__word:last-child {
-  margin-right: 0;
+.hero__dot {
+  color: var(--gold);
+  white-space: pre;
 }
 
 .hero__lead {
@@ -1254,9 +1244,12 @@ html.has-cursor * {
 }
 
 html.has-cursor .cursor-dot,
-html.has-cursor .cursor-ring,
-html.has-cursor .cursor-label {
+html.has-cursor .cursor-ring {
   display: block;
+}
+
+html.has-cursor .cursor-label {
+  display: flex;
 }
 
 .cursor-dot {
@@ -1291,14 +1284,22 @@ html.has-cursor .cursor-label {
 }
 
 .cursor-label {
+  width: 24px;
+  height: 24px;
+  align-items: center;
+  justify-content: center;
   transform: translate(-50%, -50%) scale(0.8);
-  font-size: 12px;
-  font-weight: 500;
   color: var(--text);
-  letter-spacing: 0.01em;
   opacity: 0;
-  white-space: nowrap;
   transition: opacity var(--d-fast) var(--ease-out);
+}
+
+.cursor-label svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+  stroke: none;
+  display: block;
 }
 
 html.cursor-active .cursor-dot,
