@@ -377,8 +377,16 @@ html.is-switching-lang [data-i18n] {
   display: inline-flex;
   align-items: center;
   gap: 12px;
+  padding: 4px 16px 4px 4px;
+  margin-left: -4px;
   margin-bottom: 32px;
+  border-radius: 999px;
   color: var(--text);
+  transition: background-color 240ms var(--ease-out);
+}
+
+.hero__profile:hover {
+  background: rgba(239, 234, 224, 0.04);
 }
 
 .hero__avatar {
@@ -386,15 +394,20 @@ html.is-switching-lang [data-i18n] {
   height: 56px;
   border-radius: 50%;
   object-fit: cover;
-  border: 1px solid var(--line-gold);
+  border: 0;
+  margin: 4px;
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px rgba(195, 168, 121, 0.72);
   background: var(--s2);
   flex-shrink: 0;
-  transition: transform var(--d-spring) var(--ease-spring);
+  transition:
+    transform var(--d-spring) var(--ease-spring),
+    box-shadow 240ms var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .hero__profile:hover .hero__avatar {
     transform: scale(1.06);
+    box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px rgba(195, 168, 121, 0.95);
   }
 }
 
